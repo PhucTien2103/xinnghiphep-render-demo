@@ -1,0 +1,63 @@
+services:
+  - type: web
+    name: xinnghiphep-app
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DB_HOST
+        fromService:
+          name: xinnghiphep-db
+          type: pserv
+          property: host
+      - key: DB_PORT
+        value: 1433
+      - key: DB_NAME
+        value: XinNghiPhep
+      - key: DB_USER
+        value: sa
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_ENCRYPT
+        value: "false"
+      - key: DB_TRUST_SERVER_CERTIFICATE
+        value: "true"
+      - key: HIBERNATE_DDL_AUTO
+        value: update
+      - key: HIBERNATE_SHOW_SQL
+        value: "true"
+      - key: HIBERNATE_FORMAT_SQL
+        value: "true"
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_APP_PASSWORD
+        sync: false
+      - key: MAIL_SMTP_HOST
+        value: smtp.gmail.com
+      - key: MAIL_SMTP_PORT
+        value: "587"
+      - key: MAIL_SMTP_AUTH
+        value: "true"
+      - key: MAIL_SMTP_STARTTLS
+        value: "true"
+
+  - type: pserv
+    name: xinnghiphep-db
+    runtime: docker
+    plan: starter
+    region: singapore
+    dockerfilePath: ./render/sqlserver/Dockerfile
+    disk:
+      name: sqlserver-data
+      mountPath: /var/opt/mssql
+      sizeGB: 10
+    envVars:
+      - key: ACCEPT_EULA
+        value: Y
+      - key: MSSQL_PID
+        value: Express
+      - key: MSSQL_SA_PASSWORD
+        sync: false
+      - key: DB_PASSWORD
+        sync: false

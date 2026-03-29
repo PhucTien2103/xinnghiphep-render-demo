@@ -1,0 +1,8 @@
+target
+.idea
+.smarttomcat
+bin
+.git
+.gitignore
+*.iml
+.env
